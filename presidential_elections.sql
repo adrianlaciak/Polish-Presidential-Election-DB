@@ -526,7 +526,7 @@ WHERE cw.rnk = 1
 GROUP BY cw.Candidate
 ORDER BY [Counties where candidate won but county turnout was lower than national turnout] DESC;
 
---Wyniki kandydatów w komisjach, gdzie g³osowa³o wiêcej ni¿ 1000 osób.
+-- Candidates' results in polling stations where more than 1000 people voted
 SELECT 
 	c.name AS [Candidate],
 	CONVERT(VARCHAR,CAST(SUM(v.quantity_of_votes) * 100.0 / SUM(r.total_valid_votes_for_all_candidates) AS DECIMAL(4,2))) + '%' AS [Results in commisions with over 1000 voters]
@@ -700,4 +700,5 @@ GROUP BY
 			ELSE 'Urban / Rural'
 		END
 ORDER BY [Voter turnout] DESC;
+
 
