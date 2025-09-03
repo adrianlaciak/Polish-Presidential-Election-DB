@@ -115,14 +115,14 @@ VALUES
 	('Artur Bartoszewicz'), 
 	('Magdalena Biejat'), 
 	('Grzegorz Braun'), 
-	('Szymon Ho³ownia'), 
+	('Szymon HoÂ³ownia'), 
 	('Marek Jakubiak'), 
 	('Maciej Maciak'),
-	('S³awomir Mentzen'),
+	('SÂ³awomir Mentzen'),
 	('Karol Nawrocki'),
 	('Joanna Senyszyn'),
 	('Krzysztof Stanowski'),
-	('Rafa³ Trzaskowski'),
+	('RafaÂ³ Trzaskowski'),
 	('Marek Woch'),
 	('Adrian Zandberg');
 
@@ -197,7 +197,7 @@ JOIN Candidates cand
     ON cand.name = 'Magdalena Biejat'
 
 UNION ALL
-SELECT rs.id, cand.id, rf.[Braun_Grzegorz_Micha³]
+SELECT rs.id, cand.id, rf.[Braun_Grzegorz_MichaÂ³]
 FROM Results rs
 JOIN Commission cm 
     ON rs.commission_id = cm.id
@@ -208,7 +208,7 @@ JOIN Candidates cand
     ON cand.name = 'Grzegorz Braun'
 
 UNION ALL
-SELECT rs.id, cand.id, rf.[Ho³ownia_Szymon_Franciszek]
+SELECT rs.id, cand.id, rf.[HoÂ³ownia_Szymon_Franciszek]
 FROM Results rs
 JOIN Commission cm 
     ON rs.commission_id = cm.id
@@ -216,7 +216,7 @@ JOIN Raw_first_round rf
     ON cm.commission_number = rf.commission_number
    AND cm.headquarters = rf.headquarters
 JOIN Candidates cand
-    ON cand.name = 'Szymon Ho³ownia'
+    ON cand.name = 'Szymon HoÂ³ownia'
 
 UNION ALL
 SELECT rs.id, cand.id, rf.[Jakubiak_Marek]
@@ -241,7 +241,7 @@ JOIN Candidates cand
     ON cand.name = 'Maciej Maciak'
 
 UNION ALL
-SELECT rs.id, cand.id, rf.[Mentzen_S³awomir_Jerzy]
+SELECT rs.id, cand.id, rf.[Mentzen_SÂ³awomir_Jerzy]
 FROM Results rs
 JOIN Commission cm 
     ON rs.commission_id = cm.id
@@ -249,7 +249,7 @@ JOIN Raw_first_round rf
     ON cm.commission_number = rf.commission_number
    AND cm.headquarters = rf.headquarters
 JOIN Candidates cand
-    ON cand.name = 'S³awomir Mentzen'
+    ON cand.name = 'SÂ³awomir Mentzen'
 
 UNION ALL
 SELECT rs.id, cand.id, rf.[Nawrocki_Karol_Tadeusz]
@@ -285,7 +285,7 @@ JOIN Candidates cand
     ON cand.name = 'Krzysztof Stanowski'
 
 UNION ALL
-SELECT rs.id, cand.id, rf.[Trzaskowski_Rafa³_Kazimierz]
+SELECT rs.id, cand.id, rf.[Trzaskowski_RafaÂ³_Kazimierz]
 FROM Results rs
 JOIN Commission cm 
     ON rs.commission_id = cm.id
@@ -293,7 +293,7 @@ JOIN Raw_first_round rf
     ON cm.commission_number = rf.commission_number
    AND cm.headquarters = rf.headquarters
 JOIN Candidates cand
-    ON cand.name = 'Rafa³ Trzaskowski'
+    ON cand.name = 'RafaÂ³ Trzaskowski'
 
 UNION ALL
 SELECT rs.id, cand.id, rf.[Woch_Marek_Marian]
@@ -433,10 +433,6 @@ JOIN Voivodeship  v
 GROUP BY v.name
 ORDER BY [Voter turnout] DESC;
 
---Top 3 kandydatów w ka¿dym wojewodztwie z RANK() w PARTITION BY.
--- Top 3 candidates in each voivodeship
-
-
 -- Number of polling stations where a candidate exceeded 50% of votes
 SELECT 
 	ca.name AS [Candidate],
@@ -464,8 +460,8 @@ SELECT
 	ca.name AS [Candidate],
 	SUM(v.quantity_of_votes) AS [Quantity of votes],
 	SUM(CASE WHEN co.area_type IN ('miasto', 'dzielnica w m.st. Warszawa') THEN v.quantity_of_votes ELSE 0 END) AS [Urban],
-	SUM(CASE WHEN co.area_type = 'wieœ' THEN v.quantity_of_votes ELSE 0 END) AS [Rural],
-	SUM(CASE WHEN co.area_type NOT IN ('miasto', 'dzielnica w m.st. Warszawa', 'wieœ') THEN v.quantity_of_votes ELSE 0 END) AS [Other]
+	SUM(CASE WHEN co.area_type = 'wieÂœ' THEN v.quantity_of_votes ELSE 0 END) AS [Rural],
+	SUM(CASE WHEN co.area_type NOT IN ('miasto', 'dzielnica w m.st. Warszawa', 'wieÂœ') THEN v.quantity_of_votes ELSE 0 END) AS [Other]
 FROM Candidates  ca
 JOIN Votes  v
 	ON ca.id = v.candidates_id
@@ -530,7 +526,7 @@ WHERE cw.rnk = 1
 GROUP BY cw.Candidate
 ORDER BY [Counties where candidate won but county turnout was lower than national turnout] DESC;
 
---Wyniki kandydatów w komisjach, gdzie g³osowa³o wiêcej ni¿ 1000 osób.
+--Wyniki kandydatÃ³w w komisjach, gdzie gÂ³osowaÂ³o wiÃªcej niÂ¿ 1000 osÃ³b.
 SELECT 
 	c.name AS [Candidate],
 	CONVERT(VARCHAR,CAST(SUM(v.quantity_of_votes) * 100.0 / SUM(r.total_valid_votes_for_all_candidates) AS DECIMAL(4,2))) + '%' AS [Results in commisions with over 1000 voters]
@@ -592,7 +588,7 @@ ORDER BY
 SELECT
 	CASE
 		WHEN c.area_type IN ('miasto', 'dzielnica w m.st. Warszawa') THEN 'Urban'
-		WHEN c.area_type = 'wieœ' THEN 'Rural'
+		WHEN c.area_type = 'wieÂœ' THEN 'Rural'
 		ELSE 'Urban / Rural'
 	END AS [Area type],
 	SUM(r.invalid_votes) AS [Sum of invalid votes],
@@ -603,7 +599,7 @@ JOIN Commission  c
 GROUP BY 
 	CASE
 		WHEN c.area_type IN ('miasto', 'dzielnica w m.st. Warszawa') THEN 'Urban'
-		WHEN c.area_type = 'wieœ' THEN 'Rural'
+		WHEN c.area_type = 'wieÂœ' THEN 'Rural'
 		ELSE 'Urban / Rural'
 	END
 ORDER BY 
@@ -690,7 +686,7 @@ ORDER BY
 SELECT
 	CASE
 		WHEN c.area_type IN ('miasto', 'dzielnica w m.st. Warszawa') THEN 'Urban'
-		WHEN c.area_type = 'wieœ' THEN 'Rural'
+		WHEN c.area_type = 'wieÂœ' THEN 'Rural'
 		ELSE 'Urban / Rural'
 	END AS [Area type],
 	CAST(SUM(r.total_ballots_issued) * 100.0 / SUM(r.eligible_voters) AS DECIMAL(4,2)) AS [Voter turnout]
@@ -700,7 +696,8 @@ JOIN Results  r
 GROUP BY
 	CASE
 			WHEN c.area_type IN ('miasto', 'dzielnica w m.st. Warszawa') THEN 'Urban'
-			WHEN c.area_type = 'wieœ' THEN 'Rural'
+			WHEN c.area_type = 'wieÂœ' THEN 'Rural'
 			ELSE 'Urban / Rural'
 		END
 ORDER BY [Voter turnout] DESC;
+
